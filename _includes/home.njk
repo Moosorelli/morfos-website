@@ -1,0 +1,155 @@
+{%- set t = i18n[lang or "sv"] -%}
+{%- set en = (lang == "en") -%}
+<section class="wrap hero" aria-labelledby="hero-title">
+  <div class="hero-text">
+    <p class="eyebrow">{{ t.heroEyebrow }}</p>
+    <h1 id="hero-title">{{ t.heroTitle | safe }}</h1>
+    <p class="lead">{{ t.heroLead }}</p>
+    <div class="btn-row">
+      <a class="btn" href="#provkurser">{{ t.heroTry }}</a>
+      <a class="btn btn-line" href="mailto:info@morfos.se">{{ t.heroTell }}</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    <div class="splash">
+      <video id="splash" autoplay muted playsinline preload="auto" poster="/media/morfos-splash-cocoon-poster.jpg" aria-label="{{ t.splashLabel }}">
+        <source src="/media/morfos-splash-cocoon.mp4" type="video/mp4">
+      </video>
+      <button class="splash-play" id="splash-play" type="button" hidden>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
+        <span id="splash-play-label">{{ t.play }}</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="sa-fungerar-det" class="band" aria-labelledby="how-title">
+  <div class="wrap section">
+    <div class="intro">
+      <h2 id="how-title" class="h2">{{ t.howTitle }}</h2>
+      <p class="lead">{{ t.howLead }}</p>
+    </div>
+    <ol class="steps grid">
+      <li>
+        <span class="step-no" aria-hidden="true">1</span>
+        <h3>{{ t.step1Title }}</h3>
+        <p>{{ t.step1Text }}</p>
+      </li>
+      <li>
+        <span class="step-no" aria-hidden="true">2</span>
+        <h3>{{ t.step2Title }}</h3>
+        <p>{{ t.step2Text }}</p>
+      </li>
+      <li>
+        <span class="step-no" aria-hidden="true">3</span>
+        <h3>{{ t.step3Title }}</h3>
+        <p>{{ t.step3Text }}</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="provkurser" class="wrap section" aria-labelledby="trial-title">
+  <div class="intro">
+    <h2 id="trial-title" class="h2">{{ t.trialTitle }}</h2>
+    <p class="lead">{{ t.trialLead }}</p>
+  </div>
+  <div class="grid">
+    {%- for c in site.trialCourses %}
+    <article class="card">
+      <div class="card-art">
+        <img src="/morfos-butterfly.svg" width="324" height="293" alt="">
+        {%- set cUrl = c.url_en if en else c.url -%}
+        <span class="badge">{% if cUrl %}{{ t.trialBadge }}{% else %}{{ t.trialSoon }}{% endif %}</span>
+      </div>
+      <div class="card-body">
+        <h3>{{ c.title_en if en else c.title }}</h3>
+        <p class="text">{{ c.text_en if en else c.text }}</p>
+        <p class="meta">{{ c.meta_en if en else c.meta }}{% if en and c.lang_note_en %} · <strong>{{ c.lang_note_en }}</strong>{% endif %}</p>
+        {% if cUrl %}
+        <a class="btn btn-small" href="{{ cUrl }}"{% if en and c.lang_note_en %} hreflang="sv"{% endif %}>{{ t.trialStart }}</a>
+        {% else %}
+        <button class="btn btn-small" type="button" disabled>{{ t.trialSoon }}</button>
+        {% endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="team-title">
+  <div class="wrap section team">
+    <div class="team-text">
+      <h2 id="team-title" class="h2">{{ t.teamTitle }}</h2>
+      <p>{{ t.teamText }}</p>
+      <a class="more" href="{{ "/en/about/" if en else "/om-oss/" }}">{{ t.teamMore }}</a>
+    </div>
+    <div class="team-people">
+      {%- for p in site.people %}
+      <div class="person">
+        <div class="initials" aria-hidden="true">{{ p.initials }}</div>
+        <div><p class="name">{{ p.name }}</p><p class="role">{{ p.role_en if en else p.role }}</p></div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% if site.testimonials.length %}
+<section class="wrap section" aria-labelledby="quotes-title">
+  <h2 id="quotes-title" class="h2" style="margin-bottom: 32px">{{ t.quotesTitle }}</h2>
+  <div class="grid">
+    {%- for q in site.testimonials %}
+    <figure class="bio" style="margin: 0">
+      <blockquote style="margin: 0; font-size: 1.25rem; line-height: 1.5">”{{ q.quote }}”</blockquote>
+      <figcaption style="color: var(--muted)"><strong style="color: var(--ink)">{{ q.name }}</strong>, {{ q.role }}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% set latest = collections.posts | first %}
+{% if latest %}
+<section class="band" aria-labelledby="blog-title">
+  <div class="wrap blog-teaser">
+    <div>
+      <p class="eyebrow">{{ t.blogEyebrow }}</p>
+      <h2 id="blog-title"><a href="{{ latest.url }}"{% if en %} hreflang="sv" lang="sv"{% endif %}>{{ latest.data.title }}</a></h2>
+    </div>
+    <a class="btn btn-line" href="/blogg/">{{ t.blogRead }}</a>
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap closing" aria-labelledby="cta-title">
+  <img src="/morfos-caterpillar.svg" width="1165" height="310" alt="">
+  <h2 id="cta-title" class="h2">{{ t.closingTitle }}</h2>
+  <p class="lead">{{ t.closingText }}</p>
+  <a class="btn" href="mailto:info@morfos.se">{{ t.mailButton }}</a>
+</section>
+
+<script>
+  // The splash plays once and stops on the logo. With reduced motion it doesn't start by itself.
+  // If it cannot start (reduced motion, or the browser blocks it), a play button lets visitors play it.
+  (function () {
+    var v = document.getElementById("splash"), b = document.getElementById("splash-play"), l = document.getElementById("splash-play-label");
+    if (!v || !b) return;
+    v.muted = true;
+    var started = false;
+    var PLAY = {{ t.play | dump | safe }}, AGAIN = {{ t.playAgain | dump | safe }};
+    function showButton(text) { l.textContent = text; b.hidden = false; }
+    v.addEventListener("playing", function () { started = true; b.hidden = true; });
+    v.addEventListener("ended", function () { showButton(AGAIN); });
+    b.addEventListener("click", function () { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      v.removeAttribute("autoplay"); v.autoplay = false; v.pause();
+      showButton(PLAY);
+      return;
+    }
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { showButton(PLAY); });
+    // Some browsers neither play nor report an error: offer the button after a moment.
+    setTimeout(function () { if (!started) showButton(PLAY); }, 2500);
+  })();
+</script>

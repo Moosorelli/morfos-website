@@ -517,6 +517,7 @@
   var urlLang = (/[?&]lang=(sv|en)/.exec(location.search) || [])[1];
   state = saved && saved.v === 1 ? saved : fresh();
   if (!saved) state.lang = urlLang || CFG.defaultLang || ((navigator.language || "").toLowerCase().indexOf("sv") === 0 ? "sv" : "en");
+  if (urlLang) state.lang = urlLang; // website: a link from the Swedish or English page decides
   L = state.lang === "sv" ? 1 : 0;
   if (state.screen === "exited") state.screen = state.lastScreen || "welcome";
   if (inLms && !state.name) state.name = S.learnerName();

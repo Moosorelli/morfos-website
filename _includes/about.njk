@@ -1,0 +1,55 @@
+{%- set t = i18n[lang or "sv"] -%}
+{%- set en = (lang == "en") -%}
+<section class="wrap about-hero" aria-labelledby="about-title">
+  <div>
+    <p class="eyebrow">{{ t.aboutEyebrow }}</p>
+    <h1 id="about-title">{{ t.aboutH1 }}</h1>
+    <p class="lead">{{ t.aboutLead | safe }}</p>
+  </div>
+  <img src="/morfos-butterfly.svg" width="324" height="293" alt="">
+</section>
+
+<section class="wrap" aria-labelledby="team-title" style="padding-bottom: 80px">
+  <h2 id="team-title" class="h2">{{ t.peopleTitle }}</h2>
+  <div class="bios">
+    {%- for p in site.people %}
+    <article class="bio">
+      <div class="bio-head">
+        <div class="initials" aria-hidden="true">{{ p.initials }}</div>
+        <div>
+          <h3>{{ p.name }}</h3>
+          <p class="role">{{ p.role_en if en else p.role }}</p>
+        </div>
+      </div>
+      {%- set bio = p.bio_en if en else p.bio -%}
+      {% if bio %}<p>{{ bio }}</p>{% else %}<p class="soon">{{ t.bioSoon }}</p>{% endif %}
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="dark" aria-labelledby="values-title">
+  <div class="wrap section">
+    <h2 id="values-title" class="h2" style="margin-bottom: 36px">{{ t.valuesTitle }}</h2>
+    <div class="grid values">
+      <div>
+        <h3>{{ t.value1Title }}</h3>
+        <p>{{ t.value1Text }}</p>
+      </div>
+      <div>
+        <h3>{{ t.value2Title }}</h3>
+        <p>{{ t.value2Text }}</p>
+      </div>
+      <div>
+        <h3>{{ t.value3Title }}</h3>
+        <p>{{ t.value3Text }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap closing" aria-labelledby="cta-title">
+  <h2 id="cta-title" class="h2">{{ t.meetTitle }}</h2>
+  <p class="lead">{{ t.meetText }}</p>
+  <a class="btn" href="mailto:info@morfos.se">{{ t.mailButton }}</a>
+</section>

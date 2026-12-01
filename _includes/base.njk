@@ -1,43 +1,59 @@
+{%- set L = lang or "sv" -%}
+{%- set t = i18n[L] -%}
+{%- set home = "/en/" if L == "en" else "/" -%}
+{%- set aboutUrl = "/en/about/" if L == "en" else "/om-oss/" -%}
+{%- set svUrl = alt_sv or ("/" if L == "en" else page.url) -%}
+{%- set enUrl = alt_en or ("/en/" if L == "sv" else page.url) -%}
 <!DOCTYPE html>
-<html lang="sv">
+<html lang="{{ L }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if title %}{{ title }} – Morfos Edtech Akademi{% else %}Morfos Edtech Akademi – Kunskap som får form{% endif %}</title>
-<meta name="description" content="{{ description or 'Morfos Edtech Akademi gör om företags egna rutiner, instruktioner och presentationer till interaktiva e-kurser – och visar vem som har gått dem.' }}">
+<title>{% if title %}{{ title }} – Morfos Edtech Akademi{% else %}{{ t.siteTitle }}{% endif %}</title>
+<meta name="description" content="{{ description or t.siteDescription }}">
 <link rel="canonical" href="https://www.morfos.se{{ page.url }}">
+{%- if alt_sv or alt_en %}
+<link rel="alternate" hreflang="sv" href="https://www.morfos.se{{ svUrl }}">
+<link rel="alternate" hreflang="en" href="https://www.morfos.se{{ enUrl }}">
+{%- endif %}
 <link rel="alternate" type="application/atom+xml" title="Morfos blogg" href="/blogg/feed.xml">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="theme-color" content="#f8f7f2">
 <meta property="og:site_name" content="Morfos Edtech Akademi">
-<meta property="og:locale" content="sv_SE">
-<meta property="og:title" content="{{ title or 'Morfos Edtech Akademi – Kunskap som får form' }}">
-<meta property="og:description" content="{{ description or 'E-kurser byggda av era egna rutiner.' }}">
+<meta property="og:locale" content="{{ t.locale }}">
+<meta property="og:title" content="{{ title or t.siteTitle }}">
+<meta property="og:description" content="{{ description or t.siteDescription }}">
 <meta property="og:url" content="https://www.morfos.se{{ page.url }}">
 <meta property="og:image" content="https://www.morfos.se{{ image or '/media/morfos-splash-cocoon-poster.jpg' }}">
 <link rel="preload" href="/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
-<a class="skip" href="#innehall">Hoppa till innehållet</a>
+<a class="skip" href="#innehall">{{ t.skip }}</a>
 <header class="site-head">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="Morfos Edtech Akademi – startsida">
+    <a class="logo" href="{{ home }}" aria-label="{{ t.homeLabel }}">
       <picture>
         <source srcset="/morfos-logo.webp" type="image/webp">
         <img src="/morfos-logo.png" width="654" height="539" alt="Morfos Edtech Akademi">
       </picture>
     </a>
-    <nav class="site-nav" aria-label="Huvudmeny">
-      <a href="/#sa-fungerar-det">Så fungerar det</a>
-      <a href="/#provkurser">Provkurser</a>
-      <a href="/om-oss/"{% if page.url == "/om-oss/" %} aria-current="page"{% endif %}>Om oss</a>
-      <a href="/blogg/"{% if page.url.startsWith("/blogg/") %} aria-current="page"{% endif %}>Blogg</a>
-      <a class="btn-gold" href="https://akademi.morfos.se">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
-        Logga in i Akademin
-      </a>
+    <nav class="site-nav" aria-label="{{ t.menu }}">
+      <a href="{{ home }}#sa-fungerar-det">{{ t.navHow }}</a>
+      <a href="{{ home }}#provkurser">{{ t.navTrials }}</a>
+      <a href="{{ aboutUrl }}"{% if page.url == aboutUrl %} aria-current="page"{% endif %}>{{ t.navAbout }}</a>
+      <a href="/blogg/"{% if page.url.startsWith("/blogg/") %} aria-current="page"{% endif %}>{{ t.navBlog }}</a>
+      <span class="nav-end">
+        <a class="btn-gold" href="https://akademi.morfos.se">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+          {{ t.login }}
+        </a>
+        <span class="langsw" role="group" aria-label="{{ t.langGroup }}">
+          <a href="{{ svUrl }}" hreflang="sv" lang="sv" title="Svenska" aria-label="Svenska"{% if L == "sv" %} aria-current="true"{% endif %}><svg viewBox="0 0 16 10" aria-hidden="true"><rect width="16" height="10" fill="#006AA7"/><rect x="5" width="2" height="10" fill="#FECC02"/><rect y="4" width="16" height="2" fill="#FECC02"/></svg></a>
+          <a href="{{ enUrl }}" hreflang="en" lang="en" title="English" aria-label="English"{% if L == "en" %} aria-current="true"{% endif %}><svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukt"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></a>
+        </span>
+      </span>
     </nav>
   </div>
 </header>
@@ -47,19 +63,19 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="col">
-      <a class="logo" href="/" aria-label="Morfos Edtech Akademi – startsida"><img src="/morfos-logo.png" width="654" height="539" alt="Morfos Edtech Akademi"></a>
-      <p class="tagline">Kunskap som får form</p>
+      <a class="logo" href="{{ home }}" aria-label="{{ t.homeLabel }}"><img src="/morfos-logo.png" width="654" height="539" alt="Morfos Edtech Akademi"></a>
+      <p class="tagline">{{ t.tagline }}</p>
     </div>
     <div class="col">
-      <p class="head">Kontakt</p>
+      <p class="head">{{ t.contact }}</p>
       <a href="mailto:info@morfos.se">info@morfos.se</a>
       <span>Skövde</span>
     </div>
     <div class="col">
       <p class="head">Morfos</p>
-      <a href="/om-oss/">Om oss</a>
-      <a href="/blogg/">Blogg</a>
-      <a href="https://akademi.morfos.se">Logga in i Akademin</a>
+      <a href="{{ aboutUrl }}">{{ t.navAbout }}</a>
+      <a href="/blogg/">{{ t.navBlog }}</a>
+      <a href="https://akademi.morfos.se">{{ t.login }}</a>
     </div>
     <p class="copy">© {{ year }} Morfos Edtech Akademi</p>
   </div>
